@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World War I - The Great War</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            overflow: hidden;
+            color: #333;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1000px;
+        }
+
+        .slide {
+            width: 90%;
+            max-width: 1200px;
+            height: 85vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 60px;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            animation: slideIn 0.6s ease-out;
+            position: relative;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .slide h1 {
+            font-size: 3.5em;
+            color: #1e3c72;
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .slide h2 {
+            font-size: 2.5em;
+            color: #2a5298;
+            margin-bottom: 30px;
+            border-bottom: 4px solid #d4af37;
+            padding-bottom: 15px;
+        }
+
+        .slide h3 {
+            font-size: 1.8em;
+            color: #1e3c72;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .slide p, .slide li {
+            font-size: 1.3em;
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 15px;
+        }
+
+        .slide ul {
+            margin-left: 40px;
+            margin-top: 20px;
+        }
+
+        .slide li {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .slide li::marker {
+            color: #d4af37;
+            font-size: 1.2em;
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            color: #666;
+            text-align: center;
+            font-style: italic;
+            margin-top: 10px;
+        }
+
+        .date-range {
+            font-size: 2em;
+            color: #d4af37;
+            text-align: center;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+            color: #1e3c72;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 30px;
+            right: 40px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #1e3c72;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #fff9e6 0%, #ffe6b3 100%);
+            border-left: 5px solid #d4af37;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .column-box {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .column-box h3 {
+            color: #d4af37;
+            margin-top: 0;
+            font-size: 1.5em;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #8b0000 0%, #a52a2a 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .timeline-item {
+            background: #f0f4f8;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 5px solid #2a5298;
+            border-radius: 5px;
+        }
+
+        .timeline-date {
+            font-weight: bold;
+            color: #d4af37;
+            font-size: 1.2em;
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 30px;
+                height: 90vh;
+            }
+
+            .slide h1 {
+                font-size: 2em;
+            }
+
+            .slide h2 {
+                font-size: 1.8em;
+            }
+
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <h1>World War I</h1>
+            <p class="subtitle">The Great War</p>
+            <p class="date-range">1914 - 1918</p>
+            <div class="highlight-box">
+                <p style="text-align: center; font-size: 1.4em;">
+                    The war that changed the world forever, reshaping nations, empires, and the course of human history.
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 2: Causes -->
+        <div class="slide">
+            <h2>Causes of World War I</h2>
+            <div class="two-column">
+                <div class="column-box">
+                    <h3>Long-term Causes</h3>
+                    <ul>
+                        <li><strong>Militarism:</strong> Arms race and military buildup</li>
+                        <li><strong>Alliances:</strong> Complex web of treaties</li>
+                        <li><strong>Imperialism:</strong> Competition for colonies</li>
+                        <li><strong>Nationalism:</strong> Ethnic tensions and pride</li>
+                    </ul>
+                </div>
+                <div class="column-box">
+                    <h3>Immediate Trigger</h3>
+                    <ul>
+                        <li><strong>June 28, 1914:</strong> Assassination of Archduke Franz Ferdinand</li>
+                        <li>Killed in Sarajevo by Gavrilo Princip</li>
+                        <li>Austria-Hungary blamed Serbia</li>
+                        <li>Chain reaction of declarations</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Major Powers -->
+        <div class="slide">
+            <h2>The Major Powers</h2>
+            <div class="two-column">
+                <div class="column-box">
+                    <h3>Allied Powers</h3>
+                    <ul>
+                        <li>France</li>
+                        <li>United Kingdom</li>
+                        <li>Russia (until 1917)</li>
+                        <li>Italy (from 1915)</li>
+                        <li>United States (from 1917)</li>
+                        <li>Serbia, Belgium, Romania, Greece</li>
+                    </ul>
+                </div>
+                <div class="column-box">
+                    <h3>Central Powers</h3>
+                    <ul>
+                        <li>German Empire</li>
+                        <li>Austria-Hungary</li>
+                        <li>Ottoman Empire</li>
+                        <li>Bulgaria</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Key Battles -->
+        <div class="slide">
+            <h2>Major Battles and Campaigns</h2>
+            <div class="timeline-item">
+                <div class="timeline-date">Battle of the Marne (1914)</div>
+                <p>Halted German advance on Paris; trench warfare began</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">Battle of Verdun (1916)</div>
+                <p>Longest battle of WWI; 700,000+ casualties; French victory</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">Battle of the Somme (1916)</div>
+                <p>One of the bloodiest battles; 1 million+ casualties</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">Battle of Passchendaele (1917)</div>
+                <p>Fought in mud and rain; 500,000+ casualties</p>
+            </div>
+        </div>
+
+        <!-- Slide 5: New Warfare -->
+        <div class="slide">
+            <h2>Revolutionary Warfare</h2>
+            <h3>New Technologies and Tactics</h3>
+            <ul>
+                <li><strong>Trench Warfare:</strong> Static defensive positions stretching hundreds of miles</li>
+                <li><strong>Machine Guns:</strong> Made frontal assaults extremely deadly</li>
+                <li><strong>Poison Gas:</strong> Chlorine, mustard gas caused horrific casualties</li>
+                <li><strong>Tanks:</strong> First used in 1916 to break through trenches</li>
+                <li><strong>Aircraft:</strong> Reconnaissance, dogfights, and bombing raids</li>
+                <li><strong>Submarines:</strong> U-boats threatened Allied shipping</li>
+            </ul>
+        </div>
+
+        <!-- Slide 6: Life in the Trenches -->
+        <div class="slide">
+            <h2>Life in the Trenches</h2>
+            <div class="highlight-box">
+                <h3>Harsh Conditions</h3>
+                <ul>
+                    <li>Soldiers lived in muddy, rat-infested trenches</li>
+                    <li>Constant threat of artillery, snipers, and gas attacks</li>
+                    <li>Diseases: trench foot, dysentery, typhus</li>
+                    <li>"No Man's Land" between opposing trenches</li>
+                    <li>Shell shock (PTSD) affected thousands</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 7: Turning Points -->
+        <div class="slide">
+            <h2>Major Turning Points</h2>
+            <div class="timeline-item">
+                <div class="timeline-date">1917: Russian Revolution</div>
+                <p>Russia withdrew from the war; Treaty of Brest-Litovsk</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">April 1917: U.S. Entry</div>
+                <p>Fresh troops and resources tipped the balance</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">1918: German Spring Offensive</div>
+                <p>Last major German push; ultimately failed</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">1918: Hundred Days Offensive</div>
+                <p>Allied counterattack broke German lines</p>
+            </div>
+        </div>
+
+        <!-- Slide 8: The Human Cost -->
+        <div class="slide">
+            <h2>The Devastating Human Cost</h2>
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="stat-number">~17 Million</div>
+                    <div class="stat-label">Total Deaths</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">~21 Million</div>
+                    <div class="stat-label">Wounded</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">~10 Million</div>
+                    <div class="stat-label">Military Deaths</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">~7 Million</div>
+                    <div class="stat-label">Civilian Deaths</div>
+                </div>
+            </div>
+            <div class="highlight-box" style="margin-top: 30px;">
+                <p style="text-align: center; font-size: 1.2em;">
+                    An entire generation of young men was lost, leaving lasting scars on societies across Europe and beyond.
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 9: End of the War -->
+        <div class="slide">
+            <h2>The End of the War</h2>
+            <h3>Armistice and Surrender</h3>
+            <div class="timeline-item">
+                <div class="timeline-date">November 11, 1918</div>
+                <p>Armistice signed at 11:00 AM - "The eleventh hour of the eleventh day of the eleventh month"</p>
+            </div>
+            <div class="highlight-box">
+                <h3>Collapse of Empires</h3>
+                <ul>
+                    <li>German Empire dissolved; Kaiser Wilhelm II abdicated</li>
+                    <li>Austria-Hungary broke apart into multiple nations</li>
+                    <li>Ottoman Empire collapsed</li>
+                    <li>Russian Empire became Soviet Union</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 10: Treaty of Versailles -->
+        <div class="slide">
+            <h2>Treaty of Versailles (1919)</h2>
+            <h3>Key Provisions</h3>
+            <ul>
+                <li><strong>War Guilt Clause:</strong> Germany accepted full responsibility</li>
+                <li><strong>Reparations:</strong> Germany ordered to pay massive compensation</li>
+                <li><strong>Territory Loss:</strong> Germany lost colonies and European territory</li>
+                <li><strong>Military Restrictions:</strong> Army limited to 100,000 troops</li>
+                <li><strong>League of Nations:</strong> Created to prevent future wars</li>
+            </ul>
+            <div class="highlight-box">
+                <p><strong>Controversy:</strong> Many historians argue the harsh terms contributed to the rise of extremism and World War II.</p>
+            </div>
+        </div>
+
+        <!-- Slide 11: Consequences -->
+        <div class="slide">
+            <h2>Long-term Consequences</h2>
+            <div class="two-column">
+                <div class="column-box">
+                    <h3>Political Changes</h3>
+                    <ul>
+                        <li>New nations created in Europe</li>
+                        <li>Rise of communism in Russia</li>
+                        <li>Colonial independence movements</li>
+                        <li>Women's suffrage expanded</li>
+                    </ul>
+                </div>
+                <div class="column-box">
+                    <h3>Social & Economic</h3>
+                    <ul>
+                        <li>Economic devastation in Europe</li>
+                        <li>Lost Generation of artists/writers</li>
+                        <li>Technological advancement</li>
+                        <li>Seeds of WWII planted</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Legacy -->
+        <div class="slide">
+            <h2>The Legacy of World War I</h2>
+            <div class="highlight-box">
+                <h3>A Changed World</h3>
+                <ul>
+                    <li><strong>End of Old Order:</strong> Monarchies replaced by democracies and dictatorships</li>
+                    <li><strong>Modern Warfare:</strong> Set precedents for 20th-century conflicts</li>
+                    <li><strong>Psychological Impact:</strong> Disillusionment and trauma shaped culture</li>
+                    <li><strong>Geopolitical Reshaping:</strong> Middle East borders drawn by colonial powers</li>
+                    <li><strong>Unfinished Business:</strong> Tensions led directly to World War II</li>
+                </ul>
+            </div>
+            <p style="margin-top: 30px; font-size: 1.3em; text-align: center; font-style: italic; color: #666;">
+                "The war to end all wars" became the first chapter in the most violent century in human history.
+            </p>
+        </div>
+
+        <!-- Slide 13: Conclusion -->
+        <div class="slide">
+            <h1>Remembering the Great War</h1>
+            <div class="highlight-box">
+                <p style="font-size: 1.4em; text-align: center; line-height: 2;">
+                    World War I fundamentally transformed the modern world. Its lessons about the costs of war, 
+                    the importance of diplomacy, and the interconnectedness of nations remain relevant today.
+                </p>
+            </div>
+            <p style="margin-top: 40px; font-size: 1.5em; text-align: center; font-weight: bold; color: #1e3c72;">
+                "Lest We Forget"
+            </p>
+            <p style="margin-top: 20px; font-size: 1.2em; text-align: center; color: #666;">
+                In memory of the millions who served and sacrificed
+            </p>
+        </div>
+    </div>
+
+    <div class="slide-counter">
+        <span id="current-slide">1</span> / <span id="total-slides">13</span>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" id="prev-btn" onclick="previousSlide()">← Previous</button>
+        <button class="nav-btn" id="next-btn" onclick="nextSlide()">Next →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        document.getElementById('total-slides').textContent = totalSlides;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            
+            document.getElementById('current-slide').textContent = currentSlide + 1;
+            
+            document.getElementById('prev-btn').disabled = currentSlide === 0;
+            document.getElementById('next-btn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                showSlide(currentSlide + 1);
+            }
+        }
+
+        function previousSlide() {
+            if (currentSlide > 0) {
+                showSlide(currentSlide - 1);
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                previousSlide();
+            }
+        });
+
+        showSlide(0);
+    </script>
+</body>
+</html>
